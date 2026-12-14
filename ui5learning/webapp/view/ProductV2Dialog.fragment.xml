@@ -73,7 +73,8 @@
                         constraints: {
                             displayFormat: 'Date'
                         }
-                    }" />
+                    }"
+                    change=".onOptionalFieldChange" />
 
                 <Label
                     id="productV2RatingLabel"

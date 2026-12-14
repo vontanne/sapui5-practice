@@ -519,6 +519,14 @@ sap.ui.define(
           "productV2PriceInput"
         ].map((id) => this.byId(id));
 
+        const discontinuedDatePicker = this.byId(
+          "productV2DiscontinuedDatePicker"
+        );
+
+        if (discontinuedDatePicker.getValue().trim()) {
+          fields.push(discontinuedDatePicker);
+        }
+
         const invalidFields = fields.filter(
           (field) => !this._validateField(field)
         );
