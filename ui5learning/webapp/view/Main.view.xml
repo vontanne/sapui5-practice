@@ -288,13 +288,19 @@
                                                 id="productV2ReleaseDateCell"
                                                 text="{
                                                     path: 'demoV2>ReleaseDate',
-                                                    type: 'DateTimeType'
+                                                    type: 'DateTimeType',
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
                                                 }" />
                                             <Text
                                                 id="productV2DiscontinuedDateCell"
                                                 text="{
                                                     path: 'demoV2>DiscontinuedDate',
-                                                    type: 'DateTimeType'
+                                                    type: 'DateTimeType',
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
                                                 }" />
                                             <Text id="productV2RatingCell" text="{demoV2>Rating}" />
                                             <Text id="productV2PriceCell" text="{demoV2>Price}" />
@@ -315,6 +321,7 @@
                         <content>
                             <Table
                                 id="productsV4Table"
+                                core:require="{ DateTimeOffsetType: 'sap/ui/model/odata/type/DateTimeOffset' }"
                                 mode="MultiSelect"
                                 selectionChange=".onProductsV4SelectionChange"
                                 items="{
@@ -391,10 +398,32 @@
                                                 text="{demoV4>Description}" />
                                             <Text
                                                 id="productV4ReleaseDateCell"
-                                                text="{demoV4>ReleaseDate}" />
+                                                text="{
+                                                    path: 'demoV4>ReleaseDate',
+                                                    type: 'DateTimeOffsetType',
+                                                    formatOptions: {
+                                                        UTC: true,
+                                                        format: 'yMMMd'
+                                                    },
+                                                    constraints: {
+                                                        V4: true,
+                                                        precision: 3
+                                                    }
+                                                }" />
                                             <Text
                                                 id="productV4DiscontinuedDateCell"
-                                                text="{demoV4>DiscontinuedDate}" />
+                                                text="{
+                                                    path: 'demoV4>DiscontinuedDate',
+                                                    type: 'DateTimeOffsetType',
+                                                    formatOptions: {
+                                                        UTC: true,
+                                                        format: 'yMMMd'
+                                                    },
+                                                    constraints: {
+                                                        V4: true,
+                                                        precision: 3
+                                                    }
+                                                }" />
                                             <Text id="productV4RatingCell" text="{demoV4>Rating}" />
                                             <Text id="productV4PriceCell" text="{demoV4>Price}" />
                                             <Button
