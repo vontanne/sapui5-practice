@@ -487,7 +487,8 @@ sap.ui.define(
             ReleaseDate: null,
             DiscontinuedDate: null,
             Rating: null,
-            Price: null
+            Price: null,
+            SupplierID: null
           },
 
           success: () => {
