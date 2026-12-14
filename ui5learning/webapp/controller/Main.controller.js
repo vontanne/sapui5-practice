@@ -130,7 +130,15 @@ sap.ui.define(
           });
         }
 
-        this._addBookDialog = await this._addBookDialogLoading;
+        try {
+          this._addBookDialog = await this._addBookDialogLoading;
+        } catch {
+          // Forget the failed load, so the next click tries again
+          this._addBookDialogLoading = null;
+          MessageBox.error(this.getResourceBundle().getText("dialogLoadError"));
+          return;
+        }
+
         this._addBookDialog.open();
       },
 
@@ -458,6 +466,17 @@ sap.ui.define(
         const demoV2Model = this.getModel("demoV2");
         const resourceBundle = this.getResourceBundle();
 
+        // createEntry needs metadata; the guard blocks a second click meanwhile
+        this._productV2DialogLoading = demoV2Model.metadataLoaded(true);
+
+        try {
+          await this._productV2DialogLoading;
+        } catch {
+          this._productV2DialogLoading = null;
+          MessageBox.error(resourceBundle.getText("serviceUnavailableError"));
+          return;
+        }
+
         viewModel.setProperty("/productV2EditMode", false);
 
         const context = demoV2Model.createEntry("/Products", {
@@ -505,7 +524,18 @@ sap.ui.define(
           name: "ui5learning.view.ProductV2Dialog"
         });
 
-        this._productV2Dialog = await this._productV2DialogLoading;
+        try {
+          this._productV2Dialog = await this._productV2DialogLoading;
+        } catch {
+          // Release the guard and discard the entry created by Add, if any
+          const demoV2Model = this.getModel("demoV2");
+
+          this._productV2DialogLoading = null;
+          demoV2Model.resetChanges([context.getPath()], false, true);
+          MessageBox.error(this.getResourceBundle().getText("dialogLoadError"));
+          return;
+        }
+
         this._productV2Dialog.setBindingContext(context, "demoV2");
         this._productV2Dialog.open();
       },
@@ -723,7 +753,16 @@ sap.ui.define(
           name: "ui5learning.view.ProductV4Dialog"
         });
 
-        this._productV4Dialog = await this._productV4DialogLoading;
+        try {
+          this._productV4Dialog = await this._productV4DialogLoading;
+        } catch {
+          // Release the guard and discard the entry created by Add, if any
+          this._productV4DialogLoading = null;
+          this.getModel("demoV4").resetChanges("changes");
+          MessageBox.error(this.getResourceBundle().getText("dialogLoadError"));
+          return;
+        }
+
         this._productV4Dialog.setBindingContext(context, "demoV4");
         this._productV4Dialog.open();
       },
